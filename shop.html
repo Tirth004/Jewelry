@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products - Jelwo Jewelry Store</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Prata&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="header">
+        <!-- Top Header Bar -->
+        <div class="header-top border-bottom">
+            <div class="container top-bar-container">
+
+                <!-- Left Side: Logo & Text -->
+                <div class="top-left">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/imgi_130_jewelry-4-logo.png" alt="JELWO Logo">
+                    </a>
+                    <div class="delivery-text">
+                        Free UK standard delivery on all orders.
+                    </div>
+                </div>
+
+                <!-- Right Side: Search & User Icons -->
+                <!-- Hamburger Menu for Mobile -->
+                <div class="mobile-menu-toggle" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <div class="top-right">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search product..." class="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <div class="user-actions">
+                        <a href="login.html" class="action-link"><i class="far fa-user"></i></a>
+                        <a href="wishlist.html" class="action-link" id="wishlistIcon"><i class="far fa-heart"></i> <span
+                                class="count" id="wishlistCount">(0)</span></a>
+                        <a href="#" class="action-link" id="cartIcon"><i class="fas fa-shopping-bag"></i> <span
+                                class="count" id="cartCount">(0)</span></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Second Navigation Bar -->
+        <div class="header-bottom">
+            <div class="container nav-container">
+
+                <!-- Contact Info -->
+                <div class="nav-left">
+                    <div class="contact-info">
+                        <i class="fas fa-headset icon-brown"></i> (220) 123 456 7890
+                    </div>
+                </div>
+
+
+                <!-- Main Menu -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html">HOME <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="index.html">Default Home</a></li>
+                                <li><a href="index.html">Jewelry Modern</a></li>
+                                <li><a href="index.html">Luxury Boutique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="shop.html">SHOP <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <div class="mega-menu">
+                                <div class="mega-menu-container">
+                                    <div class="mega-col">
+                                        <h4>CATEGORIES</h4>
+                                        <ul>
+                                            <li><a href="collection.html#Rings">Rings</a></li>
+                                            <li><a href="collection.html#Earring">Earrings</a></li>
+                                            <li><a href="collection.html#Pendant">Pendants</a></li>
+                                            <li><a href="collection.html#Necklaces">Necklaces</a></li>
+                                            <li><a href="collection.html#Bracelets">Bracelets</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>SHOP BY PRICE</h4>
+                                        <ul>
+                                            <li><a href="shop.html">Under Rs. 50</a></li>
+                                            <li><a href="shop.html">Rs. 50 - 100</a></li>
+                                            <li><a href="shop.html">Rs. 100 - 150</a></li>
+                                            <li><a href="shop.html">Premium range</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>FEATURED</h4>
+                                        <div class="mega-banner">
+                                            <img src="assets/images/imgi_20_jewelry-product-1.jpg" alt="Promo">
+                                            <div class="mega-banner-text">
+                                                <h5>New Arrivals</h5>
+                                                <span>Shop now</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>CLEARANCE</h4>
+                                        <div class="mega-banner">
+                                            <img src="assets/images/imgi_141_jewelry-4-popup.jpg" alt="Promo">
+                                            <div class="mega-banner-text">
+                                                <h5>30% OFF</h5>
+                                                <span>Limited time</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="collection.html">COLLECTIONS <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="collection.html">Platinum Ring</a></li>
+                                <li><a href="collection.html">Gold for every event</a></li>
+                                <li><a href="collection.html">Modern Classics</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="blog.html">BLOG</a></li>
+                        <li class="nav-item">
+                            <a href="wishlist.html">PAGES <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="wishlist.html">Wishlist</a></li>
+                                <li><a href="cart.html">Cart</a></li>
+                                <li><a href="login.html">Login</a></li>
+                                <li><a href="register.html">Register</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Free Try At Home -->
+                <div class="nav-right">
+                    <a href="#" class="try-home-link">
+                        <i class="fas fa-store icon-brown"></i> FREE TRY AT HOME
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Mobile Navigation Menu -->
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <div class="mobile-nav-drawer" id="mobileNavDrawer">
+        <div class="mobile-nav-header">
+            <h2 class="footer-logo">JELWO</h2>
+            <button class="mobile-nav-close" id="mobileNavClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="mobile-nav-content">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="shop.html">SHOP</a></li>
+                <li><a href="shop.html">PRODUCTS</a></li>
+                <li><a href="index.html#blog">BLOG</a></li>
+                <li><a href="wishlist.html">PAGES</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Shop Banner -->
+    <div class="shop-banner">
+        <div class="container">
+            <div class="breadcrumb">HOME - PLATINUM RING</div>
+            <h1>Platinum ring</h1>
+        </div>
+    </div>
+
+    <!-- Main Shop Layout -->
+    <main class="container shop-main-layout">
+        <!-- Sidebar -->
+        <aside class="shop-sidebar">
+            <div class="sidebar-group">
+                <h3>Categories</h3>
+                <div class="sidebar-scroll-box">
+                    <ul class="sidebar-list">
+                        <li data-cat="14K, 58.3%"><span><span class="custom-checkbox"></span> 14K, 58.3%</span> <span
+                                class="count">(12)</span></li>
+                        <li data-cat="18K, 75.0%"><span><span class="custom-checkbox"></span> 18K, 75.0%</span> <span
+                                class="count">(12)</span></li>
+                        <li data-cat="22K, 91.7%"><span><span class="custom-checkbox"></span> 22K, 91.7%</span> <span
+                                class="count">(12)</span></li>
+                        <li data-cat="24K, 99.9%"><span><span class="custom-checkbox"></span> 24K,
+                                99.9%</span> <span class="count">(12)</span></li>
+                        <li data-cat="Bangles"><span><span class="custom-checkbox"></span> Bangles</span> <span
+                                class="count">(12)</span></li>
+                        <li data-cat="Best seller"><span><span class="custom-checkbox"></span> Best seller</span> <span
+                                class="count">(12)</span></li>
+                        <li data-cat="Bracelets"><span><span class="custom-checkbox"></span> Bracelets</span> <span
+                                class="count">(12)</span></li>
+                        <li data-cat="Brooch"><span><span class="custom-checkbox"></span> Brooch</span> <span
+                                class="count">(12)</span></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="sidebar-group filter-section">
+                <h3>Filter</h3>
+
+                <div class="filter-item availability-filter">
+                    <div class="filter-header">
+                        <h4>Availability</h4>
+                        <a href="#" class="reset-link">Reset</a>
+                    </div>
+                    <p class="selected-count">1 selected</p>
+                    <ul class="sidebar-list">
+                        <li data-stock="in"><span><span class="custom-checkbox"></span> In stock</span> <span
+                                class="count">(12)</span></li>
+                        <li data-stock="out"><span><span class="custom-checkbox"></span> Out of stock</span> <span
+                                class="count">(1)</span></li>
+                    </ul>
+                </div>
+
+                <div class="filter-item price-filter">
+                    <div class="filter-header">
+                        <h4>Price</h4>
+                        <a href="#" class="reset-link">Reset</a>
+                    </div>
+                    <p class="highest-price-msg">The highest price is Rs. 150.00</p>
+                    <div class="price-slider-container">
+                        <div class="price-slider-range">
+                            <div class="slider-track"></div>
+                            <div class="slider-handle min-handle" style="left: 10%;"></div>
+                            <div class="slider-handle max-handle" style="left: 100%;"></div>
+                        </div>
+                    </div>
+                    <div class="price-input-row">
+                        <div class="price-field">
+                            <span>Rs.</span>
+                            <input type="number" value="0" class="price-input min" id="shopPriceMin">
+                        </div>
+                        <span class="separator">-</span>
+                        <div class="price-field">
+                            <span>Rs.</span>
+                            <input type="number" value="150" class="price-input max" id="shopPriceMax">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="filter-item color-filter">
+                    <div class="filter-header">
+                        <h4>Color</h4>
+                        <a href="#" class="reset-link">Reset</a>
+                    </div>
+                    <p class="selected-count">1 selected</p>
+                    <div class="color-swatch-list">
+                        <div class="color-item" data-color="Beige"><span class="color-circle"
+                                style="background: #f5f5dc;"></span> Beige <span class="count">(5)</span></div>
+                        <div class="color-item" data-color="Bronze"><span class="color-circle"
+                                style="background: #cd7f32;"></span> Bronze <span class="count">(1)</span></div>
+                        <div class="color-item" data-color="Brown"><span class="color-circle"
+                                style="background: #8b4513;"></span> Brown <span class="count">(7)</span></div>
+                        <div class="color-item" data-color="Gold"><span class="color-circle"
+                                style="background: #ffd700;"></span> Gold <span class="count">(12)</span></div>
+                        <div class="color-item" data-color="Orange"><span class="color-circle"
+                                style="background: #ff8c00;"></span> Orange <span class="count">(4)</span></div>
+                        <div class="color-item" data-color="Silver"><span class="color-circle"
+                                style="background: #c0c0c0;"></span> Silver <span class="count">(3)</span></div>
+                        <div class="color-item" data-color="Yellow"><span class="color-circle"
+                                style="background: #ffff00;"></span> Yellow <span class="count">(4)</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-group special-products-section">
+                <h3>Special product</h3>
+                <div class="special-product-card">
+                    <div class="special-product-img"><img src="assets/images/imgi_183_jewelry-product-26.jpg" alt="P1">
+                    </div>
+                    <div class="special-product-info">
+                        <h5>Glitter diamond ring</h5>
+                        <div class="price">Rs. 10.00</div>
+                    </div>
+                </div>
+                <div class="special-product-card">
+                    <div class="special-product-img"><img src="assets/images/imgi_184_jewelry-product-27.jpg" alt="P2">
+                    </div>
+                    <div class="special-product-info">
+                        <h5>Flora diamond bangle</h5>
+                        <div class="price">Rs. 28.00</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-banner">
+                <div class="banner-overlay">
+                    <span class="discount-label">30% OFF</span>
+                    <h4>Gold for every event</h4>
+                </div>
+                <img src="assets/images/imgi_141_jewelry-4-popup.jpg" alt="Sidebar Banner">
+            </div>
+        </aside>
+
+        <!-- Product Grid Content -->
+        <section class="shop-content">
+            <h2 class="collection-title">Platinum ring</h2>
+
+            <div class="shop-promo-hero">
+                <div class="promo-circle-wrap">
+                    <div class="promo-text-content">
+                        <span class="sub">GET A 30% DISCOUNT</span>
+                        <h3>Shine with our new collection</h3>
+                    </div>
+                </div>
+                <img src="assets/images/imgi_195_jewelry-4-banner-3.jpg" alt="Platinum ring promo"
+                    class="promo-main-img">
+            </div>
+
+            <div class="collection-desc">
+                Care for fiber: 30% more recycled polyester. We label garments manufactured using environmentally
+                friendly technologies and raw materials with the Join Life label.
+            </div>
+
+            <div class="shop-controls">
+                <div class="view-modes">
+                    <i class="fas fa-th-large active"></i>
+                    <i class="fas fa-list"></i>
+                </div>
+                <div class="sort-group">
+                    <span id="productCountInfo">18 products</span>
+                    <label>Sort by:</label>
+                    <select id="shopSort">
+                        <option value="featured">Featured</option>
+                        <option value="best-selling">Best Selling</option>
+                        <option value="alpha-asc">Alphabetically, A-Z</option>
+                        <option value="alpha-desc">Alphabetically, Z-A</option>
+                        <option value="price-asc">Price, low to high</option>
+                        <option value="price-desc">Price, high to low</option>
+                        <option value="date-asc">Date, old to new</option>
+                        <option value="date-desc">Date, new to old</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-grid-3" id="shopGrid">
+                <!-- Products dynamically loaded by script.js -->
+            </div>
+
+            <div class="pagination" id="shopPagination">
+                <span class="page-num active">1</span>
+                <span class="page-num">2</span>
+                <span class="page-num"><i class="fas fa-arrow-right"></i></span>
+            </div>
+        </section>
+    </main>
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-top-banner">
+            New customers save 10% with code <strong>WELCOME10</strong>
+        </div>
+        <div class="cart-header">
+            <h3>My shopping cart</h3>
+            <button class="cart-close" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <!-- EMPTY STATE -->
+            <div class="cart-empty" id="cartEmpty">
+                <div class="empty-icon"><i class="fas fa-shopping-bag"></i></div>
+                <p>Your cart is empty</p>
+                <div class="continue-btn-wrap">
+                    <button class="continue-btn" id="continueShopping"
+                        onclick="document.getElementById('cartDrawer').classList.remove('active');document.getElementById('cartOverlay').classList.remove('active');document.body.style.overflow='';">
+                        CONTINUE SHOPPING
+                    </button>
+                </div>
+            </div>
+            <!-- FULL STATE -->
+            <div class="cart-full" id="cartFull" style="display: none;">
+                <div class="shipping-progress-wrap">
+                    <p class="shipping-msg">Spend Rs. 90.00 more and get free shipping!</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="cartProgressBar" style="width: 0%;">
+                            <div class="progress-truck"><i class="fas fa-truck-moving"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-items-list" id="cartItemsList"></div>
+                <!-- You might also like -->
+                <div class="cart-suggest-section">
+                    <div class="cart-suggest-head">
+                        <span>You might also like</span>
+                        <div class="cart-suggest-arrows">
+                            <button onclick="window.scrollCartSugg(-1)"><i class="fas fa-arrow-left"></i></button>
+                            <button onclick="window.scrollCartSugg(1)"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="cart-suggest-wrap">
+                        <div class="cart-suggest-track" id="cartSuggestTrack"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- CART FOOTER -->
+        <div class="cart-drawer-footer" id="cartDrawerFooter" style="display: none;">
+            <div class="special-instructions">
+                <span>Order special instructions</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <textarea id="specialInstrArea" placeholder="Any special requests?"
+                style="display:none;width:100%;border:1px solid #eee;padding:8px;font-size:13px;font-family:inherit;resize:vertical;min-height:70px;margin-top:6px;border-radius:4px;box-sizing:border-box;"></textarea>
+            <div class="subtotal-row">
+                <span class="label">Subtotal</span>
+                <span class="value" id="cartSubtotal">Rs. 0.00</span>
+            </div>
+            <p class="tax-note">Taxes, discounts and shipping calculated at checkout.</p>
+            <div class="drawer-btns">
+                <a href="cart.html" class="view-cart-btn">VIEW CART</a>
+                <button class="checkout-btn" id="drawerCheckoutBtn">CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Section -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Column 1: Brand & Contact -->
+                <div class="footer-col footer-about">
+                    <h2 class="footer-logo">JELWO</h2>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>55 East 10th street, new york,<br>ny 10003, united states</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+ (220) 123 456 7890</span>
+                        </li>
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <span>demo123546@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Information -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Faq's</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Privacy & Terms -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Privacy & terms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Refund policy</a></li>
+                        <li><a href="#">Shipping & return</a></li>
+                        <li><a href="#">Terms & condition</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Category -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Category</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Rings</a></li>
+                        <li><a href="#">Earring</a></li>
+                        <li><a href="#">Pendant</a></li>
+                        <li><a href="#">Necklaces</a></li>
+                        <li><a href="#">Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Visit store -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Visit store</h3>
+                    <div class="footer-hours">
+                        <p>Mon - sat : 10am - 11pm</p>
+                        <p>Sun : 10am - 4pm</p>
+                        <p>7 Days a week</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-mid">
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <div class="footer-newsletter">
+                    <span class="newsletter-text">Subscribe and get 15% discount.</span>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">Copyright © 2026 by spacingtech</p>
+                <div class="payment-methods">
+                    <img src="assets/images/download (1).svg" alt="Visa">
+                    <img src="assets/images/download (2).svg" alt="Mastercard">
+                    <img src="assets/images/download (3).svg" alt="Amex">
+                    <img src="assets/images/download (4).svg" alt="Paypal">
+                    <img src="assets/images/download (5).svg" alt="Diners">
+                    <img src="assets/images/download (6).svg" alt="Discover">
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- QUICK VIEW MODAL -->
+    <div class="quickview-overlay" id="qvOverlay"></div>
+    <div class="quickview-modal" id="qvModal">
+        <button class="qv-close" id="qvClose"><i class="fas fa-times"></i></button>
+        <div class="qv-content">
+            <div class="qv-images">
+                <img src="" id="qvMainImg" alt="Product">
+            </div>
+            <div class="qv-details">
+                <span class="qv-cat">JEWELRY</span>
+                <h2 id="qvName">Product Name</h2>
+                <div class="qv-price" id="qvPrice">Rs. 0.00</div>
+                <p class="qv-desc">Experience the elegance of handcrafted jewelry. This piece is designed to bring a
+                    touch of luxury to your everyday style.</p>
+
+                <div class="qv-actions-row">
+                    <div class="qv-variants">
+                        <label>Size / Variant</label>
+                        <select id="qvSize">
+                            <option>28</option>
+                            <option>30</option>
+                            <option>32</option>
+                        </select>
+                    </div>
+                    <div class="qv-quantity">
+                        <label>Quantity</label>
+                        <div class="qty-selector">
+                            <button class="qty-btn" id="qvQtyMinus">-</button>
+                            <input type="text" value="1" id="qvQtyInput" readonly>
+                            <button class="qty-btn" id="qvQtyPlus">+</button>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="qv-atc-btn" id="qvAddToCart">ADD TO CART</button>
+                <div class="qv-meta">
+                    <p><span>Availability:</span> In Stock</p>
+                    <p><span>SKU:</span> JLW-001</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL (FAKE) -->
+    <div class="checkout-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal-content" id="checkoutModalContent">
+            <div class="order-success-ring">
+                <div class="order-ring-outer"></div>
+                <div class="order-ring-inner"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="order-success-badge">ORDER CONFIRMED</div>
+            <h2>Thank You!</h2>
+            <p>Your order has been placed successfully.<br>We'll send a confirmation shortly.</p>
+            <div class="order-details-row">
+                <div class="order-detail-chip"><i class="fas fa-box-open"></i><span>Processing</span></div>
+                <div class="order-detail-chip"><i class="fas fa-shipping-fast"></i><span>Est. 3-5 days</span></div>
+                <div class="order-detail-chip"><i class="fas fa-shield-alt"></i><span>Insured</span></div>
+            </div>
+            <button class="order-continue-btn" id="orderContinueBtn">CONTINUE SHOPPING</button>
+            <a href="shop.html" class="order-browse-link">Browse more jewelry &rarr;</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

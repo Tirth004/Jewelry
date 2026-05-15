@@ -1,0 +1,1780 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Browse our Platinum Ring collection at Jelwo – handcrafted luxury jewelry with premium finishes.">
+    <title>Platinum Ring – Jelwo Jewelry Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&family=Marcellus&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ─── COLLECTION PAGE OVERRIDES ─────────────────────────────── */
+        .col-hero {
+            position: relative;
+            height: 260px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .col-hero img.col-hero-bg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .col-hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.35);
+            z-index: 1;
+        }
+
+        .col-hero-text {
+            position: relative;
+            z-index: 2;
+            color: #fff;
+        }
+
+        .col-hero-text .col-breadcrumb {
+            font-size: 12px;
+            letter-spacing: 2.5px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 12px;
+        }
+
+        .col-hero-text .col-breadcrumb a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+        }
+
+        .col-hero-text h1 {
+            font-family: 'Marcellus', serif;
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 400;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        /* ─── MAIN LAYOUT ────────────────────────────────────────────── */
+        .col-layout {
+            display: flex;
+            gap: 40px;
+            max-width: 1400px;
+            margin: 50px auto;
+            padding: 0 30px;
+            align-items: flex-start;
+        }
+
+        /* ─── SIDEBAR ────────────────────────────────────────────────── */
+        .col-sidebar {
+            width: 280px;
+            flex-shrink: 0;
+        }
+
+        .col-sidebar-group {
+            margin-bottom: 35px;
+            border-bottom: 1px solid #f0f0f0;
+            padding-bottom: 25px;
+        }
+
+        .col-sidebar-group:last-child {
+            border-bottom: none;
+        }
+
+        .col-sidebar-group h3 {
+            font-family: 'Marcellus', serif;
+            font-size: 16px;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 18px;
+            letter-spacing: 0.5px;
+        }
+
+        .col-sidebar-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .col-sidebar-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 7px 0;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            transition: color 0.2s;
+        }
+
+        .col-sidebar-list li:hover {
+            color: #a67c52;
+        }
+
+        .col-sidebar-list li.active {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .col-sidebar-list li .item-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .col-sidebar-list .count {
+            color: #999;
+            font-size: 13px;
+        }
+
+        /* Custom checkbox */
+        .col-checkbox {
+            width: 14px;
+            height: 14px;
+            border: 1.5px solid #ccc;
+            border-radius: 2px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: 0.2s;
+        }
+
+        .col-sidebar-list li.active .col-checkbox {
+            background: #1a1a1a;
+            border-color: #1a1a1a;
+        }
+
+        .col-sidebar-list li.active .col-checkbox::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        /* Filter section header */
+        .col-filter-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .col-filter-header h4 {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .col-filter-header a {
+            font-size: 12px;
+            color: #a67c52;
+            text-decoration: none;
+        }
+
+        .col-selected-info {
+            font-size: 13px;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        /* ─── PRICE SLIDER ──────────────────────────────────────────── */
+        .col-price-slider-wrap {
+            margin: 14px 0 16px;
+        }
+
+        .col-range-track {
+            position: relative;
+            height: 3px;
+            background: #e5e5e5;
+            border-radius: 3px;
+            margin: 20px 0 10px;
+        }
+
+        .col-range-fill {
+            position: absolute;
+            height: 100%;
+            background: #1a1a1a;
+            border-radius: 3px;
+        }
+
+        .col-range-handle {
+            position: absolute;
+            top: 50%;
+            width: 16px;
+            height: 16px;
+            background: #fff;
+            border: 1.5px solid #1a1a1a;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+            z-index: 2;
+        }
+
+        .col-price-inputs {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .col-price-field {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            border: 1px solid #e5e5e5;
+            padding: 5px 10px;
+            border-radius: 4px;
+            flex: 1;
+        }
+
+        .col-price-field span {
+            font-size: 13px;
+            color: #777;
+        }
+
+        .col-price-field input {
+            border: none;
+            outline: none;
+            width: 50px;
+            font-size: 13px;
+            font-family: inherit;
+            color: #1a1a1a;
+        }
+
+        .col-price-inputs .sep {
+            color: #ccc;
+        }
+
+        /* ─── COLOR SWATCHES ────────────────────────────────────────── */
+        .col-color-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .col-color-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            color: #555;
+            transition: color 0.2s;
+            padding: 3px 0;
+        }
+
+        .col-color-item:hover {
+            color: #a67c52;
+        }
+
+        .col-color-item.active {
+            color: #1a1a1a;
+            font-weight: 600;
+        }
+
+        .col-color-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(0, 0, 0, 0.15);
+            flex-shrink: 0;
+        }
+
+        .col-color-item.active .col-color-dot {
+            border-color: #1a1a1a;
+            outline: 2px solid #1a1a1a;
+            outline-offset: 2px;
+        }
+
+        .col-color-count {
+            color: #999;
+            font-size: 13px;
+            margin-left: auto;
+        }
+
+        /* ─── SPECIAL PRODUCT ───────────────────────────────────────── */
+        .col-special-card {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-bottom: 15px;
+            cursor: pointer;
+        }
+
+        .col-special-img {
+            width: 70px;
+            height: 70px;
+            border-radius: 4px;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .col-special-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .col-special-info h5 {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 4px;
+            line-height: 1.4;
+        }
+
+        .col-special-info .price {
+            font-size: 13px;
+            color: #a67c52;
+            font-weight: 700;
+        }
+
+        /* ─── PROMO CARD ────────────────────────────────────────────── */
+        .col-promo-card {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            height: 300px;
+        }
+
+        .col-promo-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .col-promo-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.1) 60%);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 24px;
+        }
+
+        .col-promo-overlay .off-label {
+            display: inline-block;
+            background: #fff;
+            color: #a67c52;
+            font-weight: 700;
+            font-size: 13px;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .col-promo-overlay h4 {
+            font-family: 'Marcellus', serif;
+            font-size: 22px;
+            color: #fff;
+            font-weight: 400;
+            line-height: 1.3;
+        }
+
+        /* ─── PRODUCT CONTENT ───────────────────────────────────────── */
+        .col-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Shop Controls */
+        .col-controls {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-top: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+            gap: 15px;
+        }
+
+        .col-view-modes {
+            display: flex;
+            gap: 12px;
+        }
+
+        .col-view-modes i {
+            font-size: 17px;
+            color: #ccc;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .col-view-modes i.active,
+        .col-view-modes i:hover {
+            color: #a67c52;
+        }
+
+        .col-sort-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .col-sort-group #colProductCount {
+            color: #777;
+        }
+
+        .col-sort-group label {
+            color: #444;
+            font-weight: 500;
+        }
+
+        .col-sort-group select {
+            border: none;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+            color: #1a1a1a;
+            font-weight: 600;
+            cursor: pointer;
+            background: transparent;
+        }
+
+        /* ─── PRODUCT GRID : 3 columns ──────────────────────────────── */
+        .col-product-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        /* ─── PRODUCT CARD ──────────────────────────────────────────── */
+        .col-card {
+            background: #fff;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .col-card-img-wrap {
+            position: relative;
+            background: #f8f8f8;
+            aspect-ratio: 1/1;
+            overflow: hidden;
+        }
+
+        .col-card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .col-card-img-wrap .secondary {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .col-card:hover .col-card-img-wrap img.primary {
+            transform: scale(1.07);
+        }
+
+        .col-card:hover .col-card-img-wrap .secondary {
+            opacity: 1;
+        }
+
+        /* Discount badge */
+        .col-badge {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #4ab37d;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 3px 9px;
+            z-index: 3;
+            border-radius: 2px;
+        }
+
+        /* Countdown timer */
+        .col-countdown {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            display: flex;
+            gap: 2px;
+            padding: 7px 14px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+            z-index: 4;
+            transition: opacity 0.3s, transform 0.3s;
+            white-space: nowrap;
+        }
+
+        .col-card:hover .col-countdown {
+            opacity: 0;
+            transform: translateX(-50%) translateY(8px);
+        }
+
+        .col-time-block {
+            text-align: center;
+            padding: 0 6px;
+        }
+
+        .col-time-block .n {
+            display: block;
+            font-weight: 700;
+            font-size: 15px;
+            color: #1a1a1a;
+            line-height: 1;
+        }
+
+        .col-time-block .l {
+            display: block;
+            font-size: 9px;
+            color: #aaa;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* Hover overlay actions */
+        .col-hover-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(166, 124, 82, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            z-index: 5;
+        }
+
+        .col-card:hover .col-hover-overlay {
+            opacity: 1;
+        }
+
+        .col-action-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #fff;
+            border: none;
+            font-size: 14px;
+            color: #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.25s;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+
+        .col-action-btn:hover {
+            background: #a67c52;
+            color: #fff;
+        }
+
+        .col-action-btn.active i {
+            color: #a67c52;
+        }
+
+        /* Product info */
+        .col-card-info {
+            padding: 16px 15px 20px;
+            text-align: center;
+            position: relative;
+            background: #fff;
+            transition: all 0.3s ease;
+        }
+
+        /* Remove the meta-sliding that was hiding info */
+        .col-card:hover .col-card-meta {
+            transform: none;
+            opacity: 1;
+        }
+
+        .col-cat {
+            font-size: 11px;
+            color: #bbb;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .col-name {
+            font-size: 15px;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 7px;
+            line-height: 1.3;
+        }
+
+        .col-price {
+            font-size: 15px;
+            font-weight: 700;
+            color: #a67c52;
+        }
+
+        .col-old-price {
+            font-size: 13px;
+            color: #bbb;
+            text-decoration: line-through;
+            font-weight: 400;
+            margin-left: 6px;
+        }
+
+        /* ATC hover area */
+        .col-card-atc {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            transform: translateY(100%);
+            opacity: 0;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            padding-bottom: 8px;
+        }
+
+        .col-card:hover .col-card-atc {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .col-atc-row {
+            display: flex;
+            gap: 8px;
+        }
+
+        .col-size-sel {
+            border: 1px solid #eee;
+            padding: 5px 10px;
+            font-size: 13px;
+            font-family: inherit;
+            outline: none;
+            border-radius: 2px;
+        }
+
+        .col-qty {
+            display: flex;
+            border: 1px solid #eee;
+            border-radius: 2px;
+        }
+
+        .col-qty button {
+            width: 28px;
+            font-size: 14px;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .col-qty input {
+            width: 28px;
+            text-align: center;
+            border: none;
+            font-size: 13px;
+            font-family: inherit;
+        }
+
+        .col-atc-link {
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #a67c52;
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: inherit;
+        }
+
+        /* ─── PAGINATION ─────────────────────────────────────────────── */
+        .col-pagination {
+            display: flex;
+            gap: 8px;
+            margin-top: 50px;
+            justify-content: center;
+        }
+
+        .col-pg {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #eee;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: #555;
+            transition: 0.25s;
+            border-radius: 3px;
+        }
+
+        .col-pg.active {
+            background: #1a1a1a;
+            color: #fff;
+            border-color: #1a1a1a;
+        }
+
+        .col-pg:hover:not(.active) {
+            border-color: #a67c52;
+            color: #a67c52;
+        }
+
+        /* ─── NO RESULTS ─────────────────────────────────────────────── */
+        .col-no-results {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 80px 0;
+            color: #aaa;
+            font-size: 18px;
+        }
+
+        /* ─── BACK TO TOP ────────────────────────────────────────────── */
+        .col-back-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 44px;
+            height: 44px;
+            background: #1a1a1a;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            cursor: pointer;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+        }
+
+        .col-back-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .col-back-top:hover {
+            background: #a67c52;
+        }
+
+        /* ─── MOBILE SIDEBAR TOGGLE ──────────────────────────────────── */
+        .col-sidebar-toggle {
+            display: none;
+            background: #1a1a1a;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        /* ─── FOOTER OVERRIDES ───────────────────────────────────────── */
+        .footer-section {
+            background: #fbf1e8;
+        }
+
+        /* ─── RESPONSIVE ─────────────────────────────────────────────── */
+        @media (max-width: 1100px) {
+            .col-product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .col-layout {
+                flex-direction: column;
+                padding: 0 20px;
+            }
+
+            .col-sidebar {
+                width: 100%;
+            }
+
+            .col-sidebar-toggle {
+                display: block;
+            }
+
+            .col-sidebar-body {
+                display: none;
+            }
+
+            .col-sidebar-body.open {
+                display: block;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .col-product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .col-layout {
+                margin: 30px auto;
+            }
+
+            .col-controls {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <!-- ============================================================
+     HEADER / NAV
+     ============================================================ -->
+    <header class="header">
+        <!-- Top Header Bar -->
+        <div class="header-top border-bottom">
+            <div class="container top-bar-container">
+
+                <!-- Left Side: Logo & Text -->
+                <div class="top-left">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/imgi_130_jewelry-4-logo.png" alt="JELWO Logo">
+                    </a>
+                    <div class="delivery-text">
+                        Free UK standard delivery on all orders.
+                    </div>
+                </div>
+
+                <!-- Right Side: Search & User Icons -->
+                <!-- Hamburger Menu for Mobile -->
+                <div class="mobile-menu-toggle" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <div class="top-right">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search product..." class="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <div class="user-actions">
+                        <a href="login.html" class="action-link"><i class="far fa-user"></i></a>
+                        <a href="wishlist.html" class="action-link" id="wishlistIcon"><i class="far fa-heart"></i> <span
+                                class="count" id="wishlistCount">(0)</span></a>
+                        <a href="#" class="action-link" id="cartIcon"><i class="fas fa-shopping-bag"></i> <span
+                                class="count" id="cartCount">(0)</span></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Second Navigation Bar -->
+        <div class="header-bottom">
+            <div class="container nav-container">
+
+                <!-- Contact Info -->
+                <div class="nav-left">
+                    <div class="contact-info">
+                        <i class="fas fa-headset icon-brown"></i> (220) 123 456 7890
+                    </div>
+                </div>
+
+
+                <!-- Main Menu -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html">HOME <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="index.html">Default Home</a></li>
+                                <li><a href="index.html">Jewelry Modern</a></li>
+                                <li><a href="index.html">Luxury Boutique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="shop.html">SHOP <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <div class="mega-menu">
+                                <div class="mega-menu-container">
+                                    <div class="mega-col">
+                                        <h4>CATEGORIES</h4>
+                                        <ul>
+                                            <li><a href="collection.html#Rings">Rings</a></li>
+                                            <li><a href="collection.html#Earring">Earrings</a></li>
+                                            <li><a href="collection.html#Pendant">Pendants</a></li>
+                                            <li><a href="collection.html#Necklaces">Necklaces</a></li>
+                                            <li><a href="collection.html#Bracelets">Bracelets</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>SHOP BY PRICE</h4>
+                                        <ul>
+                                            <li><a href="shop.html">Under Rs. 50</a></li>
+                                            <li><a href="shop.html">Rs. 50 - 100</a></li>
+                                            <li><a href="shop.html">Rs. 100 - 150</a></li>
+                                            <li><a href="shop.html">Premium range</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>FEATURED</h4>
+                                        <div class="mega-banner">
+                                            <img src="assets/images/imgi_20_jewelry-product-1.jpg" alt="Promo">
+                                            <div class="mega-banner-text">
+                                                <h5>New Arrivals</h5>
+                                                <span>Shop now</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>CLEARANCE</h4>
+                                        <div class="mega-banner">
+                                            <img src="assets/images/imgi_141_jewelry-4-popup.jpg" alt="Promo">
+                                            <div class="mega-banner-text">
+                                                <h5>30% OFF</h5>
+                                                <span>Limited time</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="collection.html">COLLECTIONS <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="collection.html">Platinum Ring</a></li>
+                                <li><a href="collection.html">Gold for every event</a></li>
+                                <li><a href="collection.html">Modern Classics</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="blog.html">BLOG</a></li>
+                        <li class="nav-item">
+                            <a href="wishlist.html">PAGES <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="wishlist.html">Wishlist</a></li>
+                                <li><a href="cart.html">Cart</a></li>
+                                <li><a href="login.html">Login</a></li>
+                                <li><a href="register.html">Register</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Free Try At Home -->
+                <div class="nav-right">
+                    <a href="#" class="try-home-link">
+                        <i class="fas fa-store icon-brown"></i> FREE TRY AT HOME
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- ============================================================
+  1️⃣  HERO HEADER BANNER
+     ============================================================ -->
+    <section class="col-hero">
+        <img src="assets/images/imgi_195_jewelry-4-banner-3.jpg" alt="Platinum Ring Collection Banner"
+            class="col-hero-bg">
+        <div class="col-hero-overlay"></div>
+        <div class="col-hero-text">
+            <div class="col-breadcrumb">
+                <a href="index.html">HOME</a> &ndash; PLATINUM RING
+            </div>
+            <h1>Platinum ring</h1>
+        </div>
+    </section>
+
+    <!-- ============================================================
+  2️⃣  MAIN LAYOUT
+     ============================================================ -->
+    <div class="col-layout">
+
+        <!-- ══════════════════════════════════════════════════════════
+       2A. LEFT SIDEBAR (280px)
+       ══════════════════════════════════════════════════════════ -->
+        <aside class="col-sidebar">
+
+            <!-- Mobile toggle -->
+            <button class="col-sidebar-toggle" id="colSidebarToggle">
+                <i class="fas fa-filter" style="margin-right:8px;"></i>Filter &amp; Categories
+            </button>
+
+            <div class="col-sidebar-body" id="colSidebarBody">
+
+                <!-- ── 3️⃣ CATEGORIES ─────────────────────────────── -->
+                <div class="col-sidebar-group">
+                    <h3>Categories</h3>
+                    <ul class="col-sidebar-list" id="colCatList">
+                        <li data-cat="Rings">
+                            <span class="item-label"><span class="col-checkbox"></span> Rings</span>
+                            <span class="count">(8)</span>
+                        </li>
+                        <li data-cat="Earring">
+                            <span class="item-label"><span class="col-checkbox"></span> Earring</span>
+                            <span class="count">(12)</span>
+                        </li>
+                        <li data-cat="Pendant">
+                            <span class="item-label"><span class="col-checkbox"></span> Pendant</span>
+                            <span class="count">(5)</span>
+                        </li>
+                        <li data-cat="Necklaces">
+                            <span class="item-label"><span class="col-checkbox"></span> Necklaces</span>
+                            <span class="count">(10)</span>
+                        </li>
+                        <li data-cat="Bracelets">
+                            <span class="item-label"><span class="col-checkbox"></span> Bracelets</span>
+                            <span class="count">(6)</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- ── FILTER SECTION ─────────────────────────────── -->
+                <div class="col-sidebar-group">
+                    <h3>Filter</h3>
+
+                    <!-- Availability -->
+                    <div style="margin-bottom:22px;">
+                        <div class="col-filter-header">
+                            <h4>Availability</h4>
+                            <a href="#" id="colResetAvail">Reset</a>
+                        </div>
+                        <p class="col-selected-info" id="colAvailInfo">0 selected</p>
+                        <ul class="col-sidebar-list" id="colAvailList">
+                            <li data-stock="in">
+                                <span class="item-label"><span class="col-checkbox"></span> In stock</span>
+                                <span class="count">(12)</span>
+                            </li>
+                            <li data-stock="out">
+                                <span class="item-label"><span class="col-checkbox"></span> Out of stock</span>
+                                <span class="count">(1)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <!-- 4️⃣ PRICE FILTER -->
+                    <div style="margin-bottom:22px;">
+                        <div class="col-filter-header">
+                            <h4>Price</h4>
+                            <a href="#" id="colResetPrice">Reset</a>
+                        </div>
+                        <p class="col-selected-info">The highest price is Rs. 150.00</p>
+                        <div class="col-price-slider-wrap">
+                            <div class="col-range-track" id="colPriceTrack">
+                                <div class="col-range-fill" id="colRangeFill"></div>
+                                <div class="col-range-handle" id="colHandleMin" style="left:0%"></div>
+                                <div class="col-range-handle" id="colHandleMax" style="left:100%"></div>
+                            </div>
+                            <div class="col-price-inputs">
+                                <div class="col-price-field">
+                                    <span>&#8377;</span>
+                                    <input type="number" id="colPriceMin" value="0" min="0" max="150">
+                                </div>
+                                <span class="sep">&ndash;</span>
+                                <div class="col-price-field">
+                                    <span>&#8377;</span>
+                                    <input type="number" id="colPriceMax" value="150" min="0" max="150">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Color -->
+                    <div>
+                        <div class="col-filter-header">
+                            <h4>Color</h4>
+                            <a href="#" id="colResetColor">Reset</a>
+                        </div>
+                        <p class="col-selected-info" id="colColorInfo">0 selected</p>
+                        <div class="col-color-list" id="colColorList">
+                            <div class="col-color-item" data-color="Beige">
+                                <span class="col-color-dot" style="background:#f5f5dc;"></span>
+                                Beige
+                                <span class="col-color-count">(5)</span>
+                            </div>
+                            <div class="col-color-item" data-color="Bronze">
+                                <span class="col-color-dot" style="background:#cd7f32;"></span>
+                                Bronze
+                                <span class="col-color-count">(1)</span>
+                            </div>
+                            <div class="col-color-item" data-color="Brown">
+                                <span class="col-color-dot" style="background:#8b4513;"></span>
+                                Brown
+                                <span class="col-color-count">(7)</span>
+                            </div>
+                            <div class="col-color-item" data-color="Gold">
+                                <span class="col-color-dot" style="background:#ffd700;"></span>
+                                Gold
+                                <span class="col-color-count">(12)</span>
+                            </div>
+                            <div class="col-color-item" data-color="Orange">
+                                <span class="col-color-dot" style="background:#ff8c00;"></span>
+                                Orange
+                                <span class="col-color-count">(4)</span>
+                            </div>
+                            <div class="col-color-item" data-color="Silver">
+                                <span class="col-color-dot" style="background:#c0c0c0;"></span>
+                                Silver
+                                <span class="col-color-count">(3)</span>
+                            </div>
+                            <div class="col-color-item" data-color="Yellow">
+                                <span class="col-color-dot" style="background:#ffff00;"></span>
+                                Yellow
+                                <span class="col-color-count">(4)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-sidebar-group">
+                    <h3>Special product</h3>
+                    <div class="col-special-card">
+                        <div class="col-special-img">
+                            <img src="assets/images/imgi_183_jewelry-product-26.jpg" alt="Glitter diamond ring">
+                        </div>
+                        <div class="col-special-info">
+                            <h5>Glitter diamond ring</h5>
+                            <div class="price">Rs. 10.00</div>
+                        </div>
+                    </div>
+                    <div class="col-special-card">
+                        <div class="col-special-img">
+                            <img src="assets/images/imgi_184_jewelry-product-27.jpg" alt="Flora diamond bangle">
+                        </div>
+                        <div class="col-special-info">
+                            <h5>Flora diamond bangle</h5>
+                            <div class="price">Rs. 28.00</div>
+                            <button class="add-to-cart-btn-proper"
+                                style="font-size:10px; padding:6px; margin-top:5px; border-radius:30px;"
+                                onclick="window.addToCart({name:'Flora diamond bangle', price:28, img:'assets/images/imgi_184_jewelry-product-27.jpg'})">ADD
+                                TO CART</button>
+                        </div>
+                    </div>
+                    <div class="col-special-card">
+                        <div class="col-special-img">
+                            <img src="assets/images/imgi_189_jewelry-product-16.jpg" alt="Cluster diamond ring">
+                        </div>
+                        <div class="col-special-info">
+                            <h5>Cluster diamond ring</h5>
+                            <div class="price">Rs. 12.00</div>
+                            <button class="add-to-cart-btn-proper"
+                                style="font-size:10px; padding:6px; margin-top:5px; border-radius:30px;"
+                                onclick="window.addToCart({name:'Cluster diamond ring', price:12, img:'assets/images/imgi_189_jewelry-product-16.jpg'})">ADD
+                                TO CART</button>
+                        </div>
+                    </div>
+                    <div class="col-special-card">
+                        <div class="col-special-img">
+                            <img src="assets/images/imgi_187_jewelry-product-21.jpg" alt="Gold rings">
+                        </div>
+                        <div class="col-special-info">
+                            <h5>Gold rings</h5>
+                            <div class="price">Rs. 22.00</div>
+                            <button class="add-to-cart-btn-proper"
+                                style="font-size:10px; padding:6px; margin-top:5px; border-radius:30px;"
+                                onclick="window.addToCart({name:'Gold rings', price:22, img:'assets/images/imgi_187_jewelry-product-21.jpg'})">ADD
+                                TO CART</button>
+                        </div>
+                    </div>
+                    <div class="col-special-card" style="margin-bottom:0;">
+                        <div class="col-special-img">
+                            <img src="assets/images/imgi_170_jewelry-product-6.jpg" alt="Gold bangle">
+                        </div>
+                        <div class="col-special-info">
+                            <h5>Gold bangle</h5>
+                            <div class="price">Rs. 35.00</div>
+                            <button class="add-to-cart-btn-proper"
+                                style="font-size:10px; padding:6px; margin-top:5px; border-radius:30px;"
+                                onclick="window.addToCart({name:'Gold bangle', price:35, img:'assets/images/imgi_170_jewelry-product-6.jpg'})">ADD
+                                TO CART</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── 6️⃣ PROMOTION CARD ──────────────────────────── -->
+                <div class="col-sidebar-group" style="border:none;padding:0;">
+                    <div class="col-promo-card">
+                        <img src="assets/images/imgi_141_jewelry-4-popup.jpg" alt="30% Off Promo">
+                        <div class="col-promo-overlay">
+                            <span class="off-label">30% OFF</span>
+                            <h4>Gold for every event</h4>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /col-sidebar-body -->
+        </aside>
+
+        <!-- ══════════════════════════════════════════════════════════
+       2B. RIGHT PRODUCT CONTENT
+       ══════════════════════════════════════════════════════════ -->
+        <section class="col-content">
+
+            <!-- 🔟 SORT AND VIEW OPTIONS -->
+            <div class="col-controls">
+                <div class="col-view-modes">
+                    <i class="fas fa-th-large active" id="colGridView" title="Grid view"></i>
+                    <i class="fas fa-list" id="colListView" title="List view"></i>
+                </div>
+                <div class="col-sort-group">
+                    <span id="colProductCount">12 products</span>
+                    <label for="colSort">Sort by:</label>
+                    <select id="colSort">
+                        <option value="featured">Best selling</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="latest">Latest</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 7️⃣ PRODUCT GRID -->
+            <div class="col-product-grid" id="colProductGrid">
+                <!-- Dynamically populated by script -->
+            </div>
+
+            <!-- 9️⃣ PAGINATION -->
+            <div class="col-pagination" id="colPagination">
+                <!-- Dynamically populated -->
+            </div>
+
+        </section>
+    </div>
+
+    <!-- ============================================================
+  12️⃣  FOOTER
+     ============================================================ -->
+    <!-- Footer Section -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Column 1: Brand & Contact -->
+                <div class="footer-col footer-about">
+                    <h2 class="footer-logo">JELWO</h2>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>55 East 10th street, new york,<br>ny 10003, united states</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+ (220) 123 456 7890</span>
+                        </li>
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <span>demo123546@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Information -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Faq's</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Privacy & Terms -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Privacy & terms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Refund policy</a></li>
+                        <li><a href="#">Shipping & return</a></li>
+                        <li><a href="#">Terms & condition</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Category -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Category</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Rings</a></li>
+                        <li><a href="#">Earring</a></li>
+                        <li><a href="#">Pendant</a></li>
+                        <li><a href="#">Necklaces</a></li>
+                        <li><a href="#">Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Visit store -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Visit store</h3>
+                    <div class="footer-hours">
+                        <p>Mon - sat : 10am - 11pm</p>
+                        <p>Sun : 10am - 4pm</p>
+                        <p>7 Days a week</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-mid">
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <div class="footer-newsletter">
+                    <span class="newsletter-text">Subscribe and get 15% discount.</span>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">Copyright © 2026 by spacingtech</p>
+                <div class="payment-methods">
+                    <img src="assets/images/download (1).svg" alt="Visa">
+                    <img src="assets/images/download (2).svg" alt="Mastercard">
+                    <img src="assets/images/download (3).svg" alt="Amex">
+                    <img src="assets/images/download (4).svg" alt="Paypal">
+                    <img src="assets/images/download (5).svg" alt="Diners">
+                    <img src="assets/images/download (6).svg" alt="Discover">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 11️⃣ BACK TO TOP -->
+    <a href="#" class="col-back-top" id="colBackTop" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+
+        <!-- Top promo banner -->
+        <div class="cart-top-banner">
+            New customers save 10% with code <strong>WELCOME10</strong>
+        </div>
+
+        <!-- Header -->
+        <div class="cart-header">
+            <h3>My shopping cart</h3>
+            <button class="cart-close" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+
+        <!-- Scrollable body -->
+        <div class="cart-body">
+
+            <!-- Empty state -->
+            <div class="cart-empty" id="cartEmpty">
+                <div class="empty-icon"><i class="fas fa-shopping-bag"></i></div>
+                <p>Your cart is empty</p>
+                <button class="continue-btn"
+                    onclick="document.getElementById('cartDrawer').classList.remove('active');document.getElementById('cartOverlay').classList.remove('active');document.body.style.overflow='';">
+                    CONTINUE SHOPPING
+                </button>
+            </div>
+
+            <!-- Full state (shown when items exist) -->
+            <div class="cart-full" id="cartFull" style="display:none;">
+
+                <!-- Shipping progress -->
+                <div class="shipping-progress-wrap">
+                    <p class="shipping-msg">Spend Rs. 90.00 more and get free shipping!</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="cartProgressBar" style="width:0%;">
+                            <div class="progress-truck"><i class="fas fa-truck-moving"></i></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Items -->
+                <div class="cart-items-list" id="cartItemsList"></div>
+
+                <!-- You might also like -->
+                <div class="cart-suggest-section">
+                    <div class="cart-suggest-head">
+                        <span>You might also like</span>
+                        <div class="cart-suggest-arrows">
+                            <button onclick="window.scrollCartSugg(-1)"><i class="fas fa-arrow-left"></i></button>
+                            <button onclick="window.scrollCartSugg(1)"><i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                    <div class="cart-suggest-wrap">
+                        <div class="cart-suggest-track" id="cartSuggestTrack"></div>
+                    </div>
+                </div>
+
+            </div><!-- /cartFull -->
+
+        </div><!-- /cart-body -->
+
+        <!-- Footer -->
+        <div class="cart-drawer-footer" id="cartDrawerFooter" style="display:none;">
+            <div class="special-instructions">
+                <span>Order special instructions</span>
+                <i class="fas fa-chevron-down"></i>
+            </div>
+            <textarea id="specialInstrArea" placeholder="Any special requests?"
+                style="display:none;width:100%;border:1px solid #eee;padding:8px;font-size:13px;font-family:inherit;resize:vertical;min-height:70px;margin-top:6px;border-radius:4px;box-sizing:border-box;"></textarea>
+            <div class="subtotal-row">
+                <span class="label">Subtotal</span>
+                <span class="value" id="cartSubtotal">Rs. 0.00</span>
+            </div>
+            <p class="tax-note">Taxes, discounts and shipping calculated at checkout.</p>
+            <div class="drawer-btns">
+                <a href="cart.html" class="view-cart-btn">VIEW CART</a>
+                <button class="checkout-btn" id="drawerCheckoutBtn">CHECKOUT</button>
+            </div>
+        </div>
+
+    </div><!-- /cartDrawer -->
+
+    <!-- QUICK VIEW MODAL -->
+    <div class="quickview-overlay" id="qvOverlay"></div>
+    <div class="quickview-modal" id="qvModal">
+        <button class="qv-close" id="qvClose"><i class="fas fa-times"></i></button>
+        <div class="qv-content">
+            <div class="qv-images"><img src="" id="qvMainImg" alt="Product"></div>
+            <div class="qv-details">
+                <span class="qv-cat">JEWELRY</span>
+                <h2 id="qvName">Product Name</h2>
+                <div class="qv-price" id="qvPrice">Rs. 0.00</div>
+                <p class="qv-desc">Experience the elegance of handcrafted jewelry. Designed to bring a touch of luxury
+                    to your everyday style.</p>
+                <div class="qv-actions-row">
+                    <div class="qv-variants">
+                        <label>Size / Variant</label>
+                        <select id="qvSize">
+                            <option>28</option>
+                            <option>30</option>
+                            <option>32</option>
+                        </select>
+                    </div>
+                    <div class="qv-quantity">
+                        <label>Quantity</label>
+                        <div class="qty-selector">
+                            <button class="qty-btn" id="qvQtyMinus">-</button>
+                            <input type="text" value="1" id="qvQtyInput" readonly>
+                            <button class="qty-btn" id="qvQtyPlus">+</button>
+                        </div>
+                    </div>
+                </div>
+                <button class="qv-atc-btn" id="qvAddToCart">ADD TO CART</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CHECKOUT MODAL (FAKE) -->
+    <div class="checkout-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal-content" id="checkoutModalContent">
+            <div class="order-success-ring">
+                <div class="order-ring-outer"></div>
+                <div class="order-ring-inner"><i class="fas fa-check"></i></div>
+            </div>
+            <div class="order-success-badge">ORDER CONFIRMED</div>
+            <h2>Thank You!</h2>
+            <p>Your order has been placed successfully.<br>We'll send a confirmation shortly.</p>
+            <div class="order-details-row">
+                <div class="order-detail-chip"><i class="fas fa-box-open"></i><span>Processing</span></div>
+                <div class="order-detail-chip"><i class="fas fa-shipping-fast"></i><span>Est. 3-5 days</span></div>
+                <div class="order-detail-chip"><i class="fas fa-shield-alt"></i><span>Insured</span></div>
+            </div>
+            <button class="order-continue-btn" id="orderContinueBtn">CONTINUE SHOPPING</button>
+            <a href="shop.html" class="order-browse-link">Browse more jewelry &rarr;</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        /* ============================================================
+           COLLECTION PAGE SPECIFIC SCRIPT (FILTER LOGIC ONLY)
+           ============================================================ */
+        (function () {
+            // Products are managed globally in script.js
+            let activeCats = []; let activeColors = [];
+            let minPrice = 0; let maxPrice = 150; let sortBy = 'featured';
+            let currentPage = 1; const itemsPerPage = 6;
+
+            const grid = document.getElementById('colProductGrid');
+            const countEl = document.getElementById('colProductCount');
+
+            function applyFilters() {
+                currentPage = 1; // reset to page 1 on filter
+                processAndRender();
+            }
+
+            function processAndRender() {
+                let list = [...(window.PRODUCTS || [])];
+
+                // search filter
+                const urlParams = new URLSearchParams(window.location.search);
+                const q = urlParams.get('q');
+                if (q) {
+                    const term = q.toLowerCase();
+                    list = list.filter(p => p.name.toLowerCase().includes(term) || p.cat.toLowerCase().includes(term));
+                }
+
+                if (activeCats.length) list = list.filter(p => activeCats.includes(p.cat));
+                if (activeColors.length) list = list.filter(p => activeColors.includes(p.color));
+                list = list.filter(p => p.price >= minPrice && p.price <= maxPrice);
+                if (sortBy === 'price-asc') list.sort((a, b) => a.price - b.price);
+                if (sortBy === 'price-desc') list.sort((a, b) => b.price - a.price);
+                if (sortBy === 'latest') list.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+                const totalItems = list.length;
+                const totalPages = Math.ceil(totalItems / itemsPerPage);
+                const start = (currentPage - 1) * itemsPerPage;
+                const paginatedList = list.slice(start, start + itemsPerPage);
+
+                renderGrid(paginatedList, totalItems);
+                renderPagination(totalPages);
+            }
+
+            function renderGrid(list, totalCount) {
+                if (!grid) return;
+                grid.innerHTML = '';
+                countEl.textContent = `${totalCount} products`;
+                if (!list.length) {
+                    grid.innerHTML = '<div class="col-no-results">No products match your filters.</div>';
+                    return;
+                }
+                list.forEach(p => {
+                    const card = document.createElement('div');
+                    card.className = 'col-card';
+                    card.dataset.id = p.id;
+                    card.innerHTML = `
+                    <div class="col-card-img-wrap">
+                        ${p.badge ? `<span class="col-badge">${p.badge}</span>` : ''}
+                        <img src="${p.img1}" alt="${p.name}" class="primary">
+                        <img src="${p.img2}" alt="${p.name}" class="secondary">
+                        <div class="col-hover-overlay">
+                            <button class="col-action-btn col-wish-btn" onclick="window.toggleWishlist({name:'${p.name}', price:'${p.price}', img:'${p.img1}'})" title="Add to Wishlist"><i class="far fa-heart"></i></button>
+                            <button class="col-action-btn col-qv-btn" onclick="window.openQV({name:'${p.name}', price:'Rs. ${p.price.toFixed(2)}', img:'${p.img1}'})" title="Quick View"><i class="far fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div class="col-card-info">
+                        <div class="col-cat">${p.cat || 'JEWELRY'}</div>
+                        <h3 class="col-name">${p.name}</h3>
+                        <div class="col-price-row">
+                            <span class="col-price">Rs. ${p.price.toFixed(2)}</span>
+                            ${p.oldPrice ? `<span class="col-old-price">Rs. ${p.oldPrice.toFixed(2)}</span>` : ''}
+                        </div>
+                        <div class="col-atc-wrap" style="margin-top:10px; padding: 0 10px 10px;">
+                            <button class="add-to-cart-btn-proper" style="margin-top:0; border-radius:30px;" onclick="window.addToCart({name:'${p.name.replace(/'/g, "\\'")}', price:${p.price}, img:'${p.img1}'})">ADD TO CART</button>
+                        </div>
+                    </div>
+                `;
+                    grid.appendChild(card);
+                });
+                if (window.syncWishlistIcons) window.syncWishlistIcons();
+            }
+
+            function renderPagination(totalPages) {
+                const pgContainer = document.getElementById('colPagination');
+                if (!pgContainer) return;
+                pgContainer.innerHTML = '';
+                if (totalPages <= 1) return;
+
+                for (let i = 1; i <= totalPages; i++) {
+                    const pg = document.createElement('div');
+                    pg.className = `col-pg ${i === currentPage ? 'active' : ''}`;
+                    pg.textContent = i;
+                    pg.addEventListener('click', () => {
+                        currentPage = i;
+                        processAndRender();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                    pgContainer.appendChild(pg);
+                }
+
+                if (currentPage < totalPages) {
+                    const next = document.createElement('div');
+                    next.className = 'col-pg';
+                    next.innerHTML = '<i class="fas fa-arrow-right"></i>';
+                    next.addEventListener('click', () => {
+                        currentPage++;
+                        processAndRender();
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                    });
+                    pgContainer.appendChild(next);
+                }
+            }
+
+            // QV Qty controls
+            document.getElementById('qvQtyMinus')?.addEventListener('click', () => {
+                const inp = document.getElementById('qvQtyInput');
+                if (inp && +inp.value > 1) inp.value = +inp.value - 1;
+            });
+            document.getElementById('qvQtyPlus')?.addEventListener('click', () => {
+                const inp = document.getElementById('qvQtyInput');
+                if (inp) inp.value = +inp.value + 1;
+            });
+
+            // ── 11️⃣ Back to Top ──────────────────────────────────────
+            const backTop = document.getElementById('colBackTop');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 400) backTop.classList.add('visible');
+                else backTop.classList.remove('visible');
+            });
+            backTop.addEventListener('click', e => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            // ── Mobile Sidebar Toggle ─────────────────────────────────
+            document.getElementById('colSidebarToggle')?.addEventListener('click', () => {
+                document.getElementById('colSidebarBody').classList.toggle('open');
+            });
+
+            // Add category filter listeners
+            document.querySelectorAll('#colCatList li').forEach(li => {
+                li.addEventListener('click', () => {
+                    const cat = li.dataset.cat;
+                    if (activeCats.includes(cat)) {
+                        activeCats = activeCats.filter(c => c !== cat);
+                        li.classList.toggle('active', false);
+                    } else {
+                        activeCats.push(cat);
+                        li.classList.toggle('active', true);
+                    }
+                    applyFilters();
+                });
+            });
+
+            // Add color filter listeners
+            document.querySelectorAll('#colColorList .col-color-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const color = item.dataset.color;
+                    if (activeColors.includes(color)) {
+                        activeColors = activeColors.filter(c => c !== color);
+                        item.classList.toggle('active', false);
+                    } else {
+                        activeColors.push(color);
+                        item.classList.toggle('active', true);
+                    }
+                    applyFilters();
+                });
+            });
+
+            // Handle sort change
+            document.getElementById('colSort')?.addEventListener('change', (e) => {
+                sortBy = e.target.value;
+                applyFilters();
+            });
+
+            // The Price Slider dragging is now handled GLOBALLY by script.js
+            // We only need to listen for direct input changes here if script.js didn't.
+            // But script.js DOES listen to .price-input, etc.
+            // Let's ensure script.js finds these inputs by adding the shared classes.
+            document.getElementById('colPriceMin').classList.add('price-input', 'min');
+            document.getElementById('colPriceMax').classList.add('price-input', 'max');
+
+            // Re-sync Price Slider UI when inputs change manually
+            const syncSliderUI = () => {
+                const min = parseInt(document.getElementById('colPriceMin').value) || 0;
+                const max = parseInt(document.getElementById('colPriceMax').value) || 150;
+                const fill = document.getElementById('colRangeFill');
+                const hMin = document.getElementById('colHandleMin');
+                const hMax = document.getElementById('colHandleMax');
+                if (fill && hMin && hMax) {
+                    hMin.style.left = `${(min / 150) * 100}%`;
+                    hMax.style.left = `${(max / 150) * 100}%`;
+                    fill.style.left = `${(min / 150) * 100}%`;
+                    fill.style.width = `${((max - min) / 150) * 100}%`;
+                }
+            };
+            document.getElementById('colPriceMin').addEventListener('input', (e) => {
+                minPrice = parseInt(e.target.value) || 0;
+                syncSliderUI();
+                applyFilters();
+            });
+            document.getElementById('colPriceMax').addEventListener('input', (e) => {
+                maxPrice = parseInt(e.target.value) || 150;
+                syncSliderUI();
+                applyFilters();
+            });
+
+            // Reset buttons
+            document.getElementById('colResetPrice')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                minPrice = 0; maxPrice = 150;
+                document.getElementById('colPriceMin').value = 0;
+                document.getElementById('colPriceMax').value = 150;
+                syncSliderUI();
+                applyFilters();
+            });
+            document.getElementById('colResetColor')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                activeColors = [];
+                document.querySelectorAll('#colColorList .col-color-item').forEach(i => i.classList.remove('active'));
+                applyFilters();
+            });
+            document.getElementById('colResetAvail')?.addEventListener('click', (e) => {
+                e.preventDefault();
+                applyFilters();
+            });
+
+            // ── Sticky Header ─────────────────────────────────────────
+            const hdr = document.getElementById('siteHeader');
+            let lastY = 0;
+            window.addEventListener('scroll', () => {
+                const y = window.scrollY;
+                if (y > 400) {
+                    hdr.classList.add('sticky');
+                    hdr.classList.toggle('scroll-up', y < lastY);
+                } else {
+                    hdr.classList.remove('sticky', 'scroll-up');
+                }
+                lastY = y;
+            });
+
+            // ── 🔗 URL Hash Pre-Filter (from category SHOP NOW links) ─
+            const hashCat = window.location.hash.replace('#', '');
+            if (hashCat && ['Rings', 'Earring', 'Pendant', 'Necklaces', 'Bracelets'].includes(hashCat)) {
+                activeCats = [hashCat];
+                document.querySelectorAll('#colCatList li').forEach(li => {
+                    if (li.dataset.cat === hashCat) li.classList.add('active');
+                });
+            }
+
+            // ── Initial Render ────────────────────────────────────────
+            applyFilters();
+
+        })();
+    </script>
+
+</body>
+
+</html>

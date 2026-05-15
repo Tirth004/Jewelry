@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Jelwo Jewelry Store</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Prata&display=swap"
+        rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .cart-page-header {
+            background: url('assets/images/imgi_1_jewelry-banner-3.jpg') no-repeat center/cover;
+            padding: 80px 0;
+            text-align: center;
+            color: #fff;
+            position: relative;
+        }
+
+        .cart-page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .cart-page-header .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cart-page-header h1 {
+            font-family: var(--font-serif);
+            font-size: 42px;
+            margin-top: 10px;
+        }
+
+        .cart-page-main {
+            padding: 80px 0;
+        }
+
+        .cart-table-header {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            padding: 15px 0;
+            border-bottom: 1px solid #f0f0f0;
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        .cart-page-item {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            align-items: center;
+            padding: 30px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .cart-page-prod {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .cart-page-prod img {
+            width: 100px;
+            height: 100px;
+            object-fit: contain;
+            background: #f7f7f7;
+        }
+
+        .cart-page-info h3 {
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .cart-page-info p {
+            font-size: 14px;
+            color: #a67c52;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .cart-page-info .meta {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .cart-page-layout {
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 50px;
+        }
+
+        .cart-summary-box {
+            background: #fbf6f3;
+            padding: 30px;
+            border-radius: 5px;
+        }
+
+        .cart-summary-box h3 {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .cart-summary-box p {
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .cart-page-checkout {
+            width: 100%;
+            background: #a67c52;
+            color: #fff;
+            border: none;
+            padding: 15px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .cart-page-checkout:hover {
+            background: #1a1a1a;
+        }
+
+        @media (max-width: 992px) {
+            .cart-page-layout {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .cart-table-header {
+                display: none;
+            }
+
+            .cart-page-item {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .cart-page-prod {
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .cart-page-qty {
+                justify-content: center;
+            }
+
+            .cart-page-item>div:last-child {
+                text-align: center !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-top border-bottom">
+            <div class="container top-bar-container">
+                <div class="top-left">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/imgi_130_jewelry-4-logo.png" alt="JELWO Logo">
+                    </a>
+                </div>
+                <div class="top-right">
+                    <div class="user-actions">
+                        <a href="wishlist.html" class="action-link"><i class="far fa-heart"></i> <span class="count"
+                                id="wishlistCount">(0)</span></a>
+                        <a href="cart.html" class="action-link"><i class="fas fa-shopping-bag"></i> <span class="count"
+                                id="cartCount">(0)</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-page-header">
+        <div class="container">
+            <div class="breadcrumb">HOME - YOUR SHOPPING CART</div>
+            <h1>Your Shopping Cart</h1>
+        </div>
+    </div>
+
+    <main class="cart-page-main container">
+        <div class="shipping-progress-wrap" style="max-width: 600px; margin: 0 auto 50px;">
+            <p class="shipping-msg" id="cartPageMsg"
+                style="font-weight: 700; text-transform: uppercase; color: #1a1a1a; letter-spacing: 1px;">SPEND RS.
+                90.00 MORE AND GET FREE SHIPPING!</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="cartPageProgressBar" style="width: 50%;">
+                    <div class="progress-truck"><i class="fas fa-truck-moving"></i></div>
+                </div>
+            </div>
+        </div>
+
+        <div id="cartPageEmpty" style="display: none; text-align: center; padding: 100px 0;">
+            <div style="font-size: 60px; color: #eee; margin-bottom: 20px;"><i class="fas fa-shopping-bag"></i></div>
+            <h2 style="font-family: var(--font-serif); margin-bottom: 15px;">Your cart is currently empty.</h2>
+            <p style="color: #666; margin-bottom: 30px;">Before proceed to checkout you must add some products to your
+                shopping cart.</p>
+            <a href="shop.html" class="cart-page-checkout"
+                style="display: inline-block; width: auto; padding: 15px 50px;">RETURN TO SHOP</a>
+        </div>
+
+        <div class="cart-page-layout" id="cartPageFull">
+            <div class="cart-page-items">
+                <div class="cart-table-header">
+                    <span>Product</span>
+                    <span style="text-align: center;">Quantity</span>
+                    <span style="text-align: right;">Total</span>
+                </div>
+                <div id="cartPageList">
+                    <!-- Items -->
+                </div>
+            </div>
+            <div class="cart-page-summary">
+                <div class="cart-summary-box">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <span style="font-size: 18px; font-weight: 500;">Subtotal</span>
+                        <span id="pageSubtotal" style="font-size: 18px; font-weight: 600;">Rs. 0.00</span>
+                    </div>
+                    <p>Taxes, discounts and shipping calculated at checkout.</p>
+                    <button class="cart-page-checkout" id="pageCheckoutBtn">CHECKOUT</button>
+
+                    <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                        <h4 style="font-size: 14px; margin-bottom: 10px;">Coupon Code</h4>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" placeholder="Enter code"
+                                style="flex: 1; padding: 10px; border: 1px solid #eee; border-radius: 4px;">
+                            <button
+                                style="background: #1a1a1a; color: #fff; border: none; padding: 0 20px; border-radius: 40px; font-size: 12px; font-weight: 600; cursor: pointer;">APPLY</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Column 1: Brand & Contact -->
+                <div class="footer-col footer-about">
+                    <h2 class="footer-logo">JELWO</h2>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>55 East 10th street, new york,<br>ny 10003, united states</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+ (220) 123 456 7890</span>
+                        </li>
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <span>demo123546@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Information -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Faq's</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Privacy & Terms -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Privacy & terms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Refund policy</a></li>
+                        <li><a href="#">Shipping & return</a></li>
+                        <li><a href="#">Terms & condition</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Category -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Category</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Rings</a></li>
+                        <li><a href="#">Earring</a></li>
+                        <li><a href="#">Pendant</a></li>
+                        <li><a href="#">Necklaces</a></li>
+                        <li><a href="#">Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Visit store -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Visit store</h3>
+                    <div class="footer-hours">
+                        <p>Mon - sat : 10am - 11pm</p>
+                        <p>Sun : 10am - 4pm</p>
+                        <p>7 Days a week</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-mid">
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <div class="footer-newsletter">
+                    <span class="newsletter-text">Subscribe and get 15% discount.</span>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">Copyright © 2026 by spacingtech</p>
+                <div class="payment-methods">
+                    <img src="assets/images/download (1).svg" alt="Visa">
+                    <img src="assets/images/download (2).svg" alt="Mastercard">
+                    <img src="assets/images/download (3).svg" alt="Amex">
+                    <img src="assets/images/download (4).svg" alt="Paypal">
+                    <img src="assets/images/download (5).svg" alt="Diners">
+                    <img src="assets/images/download (6).svg" alt="Discover">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-to-top">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="checkout-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal-content" id="checkoutModalContent">
+            <!-- Animated rings -->
+            <div class="order-success-ring">
+                <div class="order-ring-outer"></div>
+                <div class="order-ring-inner">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <div class="order-success-badge">ORDER CONFIRMED</div>
+            <h2>Thank You!</h2>
+            <p>Your order has been placed successfully.<br>We'll send a confirmation shortly.</p>
+            <div class="order-details-row">
+                <div class="order-detail-chip">
+                    <i class="fas fa-box-open"></i>
+                    <span>Processing</span>
+                </div>
+                <div class="order-detail-chip">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>Est. 3-5 days</span>
+                </div>
+                <div class="order-detail-chip">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Insured</span>
+                </div>
+            </div>
+            <button class="order-continue-btn" id="orderContinueBtn">CONTINUE SHOPPING</button>
+            <a href="shop.html" class="order-browse-link">Browse more jewelry &rarr;</a>
+        </div>
+    </div>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist - Jelwo Jewelry Store</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Prata&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- CART DRAWER -->
+    <div class="cart-overlay" id="cartOverlay"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-top-banner">
+            New customers save 10% with code <strong>WELCOME10</strong>
+        </div>
+        <div class="cart-header">
+            <h3>My shopping cart</h3>
+            <button class="cart-close" id="closeCart"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-content" id="cartContent">
+            <div class="cart-empty" id="cartEmpty">
+                <div class="empty-icon"><i class="fas fa-shopping-bag"></i></div>
+                <p>Your cart is empty</p>
+                <div class="continue-btn-wrap">
+                    <button class="continue-btn" id="continueShopping">CONTINUE SHOPPING</button>
+                </div>
+            </div>
+            <div class="cart-full" id="cartFull" style="display: none;">
+                <div class="shipping-progress-wrap">
+                    <p class="shipping-msg">Spend Rs. 67.00 more and get free shipping!</p>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="cartProgressBar" style="width: 0%;">
+                            <div class="progress-truck"><i class="fas fa-truck-moving"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cart-items-list" id="cartItemsList"></div>
+            </div>
+        </div>
+        <div class="cart-footer" id="cartDrawerFooter" style="display: none;">
+            <div class="subtotal-row">
+                <span class="label">Subtotal</span>
+                <span class="value" id="cartSubtotal">Rs. 0.00</span>
+            </div>
+            <div class="drawer-btns">
+                <a href="cart.html" class="view-cart-btn">VIEW CART</a>
+                <button class="checkout-btn" id="drawerCheckoutBtn">CHECKOUT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header Section -->
+    <header class="header">
+        <!-- Top Header Bar -->
+        <div class="header-top border-bottom">
+            <div class="container top-bar-container">
+
+                <!-- Left Side: Logo & Text -->
+                <div class="top-left">
+                    <a href="index.html" class="logo">
+                        <img src="assets/images/imgi_130_jewelry-4-logo.png" alt="JELWO Logo">
+                    </a>
+                    <div class="delivery-text">
+                        Free UK standard delivery on all orders.
+                    </div>
+                </div>
+
+                <!-- Right Side: Search & User Icons -->
+                <!-- Hamburger Menu for Mobile -->
+                <div class="mobile-menu-toggle" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </div>
+
+                <div class="top-right">
+                    <div class="search-container">
+                        <input type="text" placeholder="Search product..." class="search-input">
+                        <button class="search-btn"><i class="fas fa-search"></i></button>
+                    </div>
+
+                    <div class="user-actions">
+                        <a href="login.html" class="action-link"><i class="far fa-user"></i></a>
+                        <a href="wishlist.html" class="action-link" id="wishlistIcon"><i class="far fa-heart"></i> <span
+                                class="count" id="wishlistCount">(0)</span></a>
+                        <a href="#" class="action-link" id="cartIcon"><i class="fas fa-shopping-bag"></i> <span
+                                class="count" id="cartCount">(0)</span></a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Second Navigation Bar -->
+        <div class="header-bottom">
+            <div class="container nav-container">
+
+                <!-- Contact Info -->
+                <div class="nav-left">
+                    <div class="contact-info">
+                        <i class="fas fa-headset icon-brown"></i> (220) 123 456 7890
+                    </div>
+                </div>
+
+
+                <!-- Main Menu -->
+                <nav class="main-nav">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="index.html">HOME <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="index.html">Default Home</a></li>
+                                <li><a href="index.html">Jewelry Modern</a></li>
+                                <li><a href="index.html">Luxury Boutique</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item">
+                            <a href="shop.html">SHOP <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <div class="mega-menu">
+                                <div class="mega-menu-container">
+                                    <div class="mega-col">
+                                        <h4>CATEGORIES</h4>
+                                        <ul>
+                                            <li><a href="collection.html#Rings">Rings</a></li>
+                                            <li><a href="collection.html#Earring">Earrings</a></li>
+                                            <li><a href="collection.html#Pendant">Pendants</a></li>
+                                            <li><a href="collection.html#Necklaces">Necklaces</a></li>
+                                            <li><a href="collection.html#Bracelets">Bracelets</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>SHOP BY PRICE</h4>
+                                        <ul>
+                                            <li><a href="shop.html">Under Rs. 50</a></li>
+                                            <li><a href="shop.html">Rs. 50 - 100</a></li>
+                                            <li><a href="shop.html">Rs. 100 - 150</a></li>
+                                            <li><a href="shop.html">Premium range</a></li>
+                                        </ul>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>FEATURED</h4>
+                                        <div class="mega-banner">
+                                            <img src="assets/images/imgi_20_jewelry-product-1.jpg" alt="Promo">
+                                            <div class="mega-banner-text">
+                                                <h5>New Arrivals</h5>
+                                                <span>Shop now</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mega-col">
+                                        <h4>CLEARANCE</h4>
+                                        <div class="mega-banner">
+                                            <img src="assets/images/imgi_141_jewelry-4-popup.jpg" alt="Promo">
+                                            <div class="mega-banner-text">
+                                                <h5>30% OFF</h5>
+                                                <span>Limited time</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="nav-item">
+                            <a href="collection.html">COLLECTIONS <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="collection.html">Platinum Ring</a></li>
+                                <li><a href="collection.html">Gold for every event</a></li>
+                                <li><a href="collection.html">Modern Classics</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item"><a href="blog.html">BLOG</a></li>
+                        <li class="nav-item">
+                            <a href="wishlist.html">PAGES <i class="fas fa-chevron-down nav-arrow"></i></a>
+                            <ul class="dropdown-menu">
+                                <li><a href="wishlist.html">Wishlist</a></li>
+                                <li><a href="cart.html">Cart</a></li>
+                                <li><a href="login.html">Login</a></li>
+                                <li><a href="register.html">Register</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Free Try At Home -->
+                <div class="nav-right">
+                    <a href="#" class="try-home-link">
+                        <i class="fas fa-store icon-brown"></i> FREE TRY AT HOME
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+
+    <!-- Wishlist Banner -->
+    <div class="shop-banner">
+        <div class="container">
+            <div class="breadcrumb">HOME - WISHLIST</div>
+            <h1>Wishlist</h1>
+        </div>
+    </div>
+
+    <!-- Wishlist Grid Section -->
+    <main class="wishlist-page container" style="padding: 80px 0;">
+        <div class="products-grid-4" id="wishlistGrid">
+            <!-- Dynamically loaded -->
+        </div>
+    </main>
+
+    <!-- Footer Section -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="footer-top">
+                <!-- Column 1: Brand & Contact -->
+                <div class="footer-col footer-about">
+                    <h2 class="footer-logo">JELWO</h2>
+                    <ul class="footer-contact-list">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>55 East 10th street, new york,<br>ny 10003, united states</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone-alt"></i>
+                            <span>+ (220) 123 456 7890</span>
+                        </li>
+                        <li>
+                            <i class="far fa-envelope"></i>
+                            <span>demo123546@gmail.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Column 2: Information -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Information</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">About us</a></li>
+                        <li><a href="#">Contact us</a></li>
+                        <li><a href="#">Faq's</a></li>
+                        <li><a href="#">News</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 3: Privacy & Terms -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Privacy & terms</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Privacy policy</a></li>
+                        <li><a href="#">Refund policy</a></li>
+                        <li><a href="#">Shipping & return</a></li>
+                        <li><a href="#">Terms & condition</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 4: Category -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Category</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Rings</a></li>
+                        <li><a href="#">Earring</a></li>
+                        <li><a href="#">Pendant</a></li>
+                        <li><a href="#">Necklaces</a></li>
+                        <li><a href="#">Bracelets</a></li>
+                    </ul>
+                </div>
+
+                <!-- Column 5: Visit store -->
+                <div class="footer-col">
+                    <h3 class="footer-title">Visit store</h3>
+                    <div class="footer-hours">
+                        <p>Mon - sat : 10am - 11pm</p>
+                        <p>Sun : 10am - 4pm</p>
+                        <p>7 Days a week</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-mid">
+                <div class="footer-social">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+
+                <div class="footer-newsletter">
+                    <span class="newsletter-text">Subscribe and get 15% discount.</span>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Enter your email" required>
+                        <button type="submit">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="copyright">Copyright © 2026 by spacingtech</p>
+                <div class="payment-methods">
+                    <img src="assets/images/download (1).svg" alt="Visa">
+                    <img src="assets/images/download (2).svg" alt="Mastercard">
+                    <img src="assets/images/download (3).svg" alt="Amex">
+                    <img src="assets/images/download (4).svg" alt="Paypal">
+                    <img src="assets/images/download (5).svg" alt="Diners">
+                    <img src="assets/images/download (6).svg" alt="Discover">
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ORDER SUCCESS MODAL -->
+    <div class="checkout-overlay" id="checkoutOverlay"></div>
+    <div class="checkout-modal" id="checkoutModal">
+        <div class="checkout-modal-content" id="checkoutModalContent">
+            <div class="order-success-ring">
+                <div class="order-ring-outer"></div>
+                <div class="order-ring-inner">
+                    <i class="fas fa-check"></i>
+                </div>
+            </div>
+            <div class="order-success-badge">ORDER CONFIRMED</div>
+            <h2>Thank You!</h2>
+            <p>Your order has been placed successfully.<br>We'll send a confirmation shortly.</p>
+            <div class="order-details-row">
+                <div class="order-detail-chip">
+                    <i class="fas fa-box-open"></i>
+                    <span>Processing</span>
+                </div>
+                <div class="order-detail-chip">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>Est. 3-5 days</span>
+                </div>
+                <div class="order-detail-chip">
+                    <i class="fas fa-shield-alt"></i>
+                    <span>Insured</span>
+                </div>
+            </div>
+            <button class="order-continue-btn" id="orderContinueBtn">CONTINUE SHOPPING</button>
+            <a href="shop.html" class="order-browse-link">Browse more jewelry &rarr;</a>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
